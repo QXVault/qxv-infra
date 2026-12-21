@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars and fill in (NEVER commit terraform.tfvars)
+hcloud_token      = "REPLACE_WITH_YOUR_TOKEN"
+ssh_public_key    = "ssh-ed25519 AAAA... your@email"
+node_count        = 15
+server_type       = "cpx41"

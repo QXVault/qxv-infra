@@ -1,18 +1,15 @@
 # qxv-infra
+Infrastructure for **QXV — Quantum X Vault**: Terraform (Hetzner Cloud) + Helm (Kubernetes).
 
-Terraform, Helm, CI/CD, monitoring for QXV network.
+## Terraform
+15 nodes (cpx41), firewall (22, 30333, 9944, 8080-8087, 9090), locations fsn1/nbg1/hel1.
 
-## Contents
+## Mirror for Russia
+HashiCorp registry blocked from RU. Use `terraform.rc` with mirror `https://terraform-mirror.yandexcloud.net/`.
 
-- Terraform: Hetzner / OVH nodes
-- Helm: qxv-node, policy-service, qrng-oracle, chat-backend, fiat-gateway
-- CI/CD: GitHub Actions
-- Monitoring: Grafana, Prometheus, Loki
-
-## Status
-
-Stage 0: Foundation.
-
-## Docs
-
-See [qxv-docs](https://github.com/QXVault/qxv-docs).
+## Quick start
+~~~bash
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+terraform init && terraform validate && terraform apply
+~~~

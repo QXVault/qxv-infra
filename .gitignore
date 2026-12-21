@@ -1,7 +1,36 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+crash.log
+override.tf
+override.tf.json
+
+# Helm
+charts/
+*.tgz
+
+# Kube
+.kube/
+kubeconfig
+
+# Secrets — NEVER commit
 .env
-.env.local
+.env.*
+*.pem
+*.key
+*.keystore
+seed-word*
+*secret*
+*private*
+wallet.json
+credentials.json
 *.log
-.DS_Store
-Thumbs.db
+
+# IDE
 .vscode/
 .idea/
+.DS_Store
+Thumbs.db
