@@ -1,0 +1,21 @@
+replicaCount: 15
+image:
+  repository: ghcr.io/qxvault/qxv-node
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  p2pPort: 30333
+  rpcPort: 9944
+resources:
+  requests:
+    cpu: "2"
+    memory: "8Gi"
+  limits:
+    cpu: "4"
+    memory: "16Gi"
+persistence:
+  size: 500Gi
+  storageClassName: ""
+chainSpec: testnet
+bootNodes: []

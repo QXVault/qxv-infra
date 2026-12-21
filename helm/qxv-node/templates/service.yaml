@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "qxv-node.fullname" . }}
+  labels:
+    app: qxv-node
+spec:
+  type: {{ .Values.service.type }}
+  clusterIP: None
+  selector:
+    app: qxv-node
+  ports:
+    - name: p2p
+      port: {{ .Values.service.p2pPort }}
+      targetPort: p2p
+    - name: rpc
+      port: {{ .Values.service.rpcPort }}
+      targetPort: rpc

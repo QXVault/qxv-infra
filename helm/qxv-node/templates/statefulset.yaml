@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "qxv-node.fullname" . }}
+  labels:
+    app: qxv-node
+spec:
+  serviceName: {{ include "qxv-node.fullname" . }}
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: qxv-node
+  template:
+    metadata:
+      labels:
+        app: qxv-node
+    spec:
+      containers:
+        - name: qxv-node
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.p2pPort }}
+              name: p2p
+            - containerPort: {{ .Values.service.rpcPort }}
+              name: rpc
+          args:
+            - "--chain"
+            - "{{ .Values.chainSpec }}"
+            - "--port"
+            - "{{ .Values.service.p2pPort }}"
+            - "--rpc-port"
+            - "{{ .Values.service.rpcPort }}"
+          resources:
+{{ toYaml .Values.resources | indent 12 }}
+          volumeMounts:
+            - name: chain-data
+              mountPath: /data
+  volumeClaimTemplates:
+    - metadata:
+        name: chain-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        {{- if .Values.persistence.storageClassName }}
+        storageClassName: {{ .Values.persistence.storageClassName }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ .Values.persistence.size }}

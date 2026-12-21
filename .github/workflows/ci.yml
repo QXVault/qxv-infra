@@ -15,3 +15,9 @@ jobs:
         working-directory: terraform
       - run: terraform validate
         working-directory: terraform
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: helm lint helm/qxv-node

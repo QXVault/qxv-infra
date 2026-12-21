@@ -13,3 +13,7 @@ cd terraform
 cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform validate && terraform apply
 ~~~
+
+## Helm
+
+Chart `qxv-node` (StatefulSet, 15 replicas, PVC 500Gi, Service). Install: `helm install qxv helm/qxv-node -f values.yaml`.
