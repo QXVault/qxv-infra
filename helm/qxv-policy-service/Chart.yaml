@@ -1,0 +1,6 @@
+apiVersion: v2
+name: qxv-policy-service
+description: Policy verification (Ed25519 3/5 quorum)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

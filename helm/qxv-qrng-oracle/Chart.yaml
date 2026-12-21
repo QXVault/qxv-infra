@@ -1,0 +1,6 @@
+apiVersion: v2
+name: qxv-qrng-oracle
+description: QRNG oracle (entropy, VRF verify)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
